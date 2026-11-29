@@ -60,7 +60,7 @@ Clone this repository and build the image with `docker build -t (imagename) .`
 The image is published as a private package on GitHub Container Registry:
 
 - `ghcr.io/crimsonvspurple/docker-osticket:1.18.4`
-- `ghcr.io/crimsonvspurple/docker-osticket:4.1.1`
+- `ghcr.io/crimsonvspurple/docker-osticket:4.1.2`
 - `ghcr.io/crimsonvspurple/docker-osticket:latest`
 
 A private package needs a GitHub token with `read:packages` to pull. Anonymous pulls work only after the package is made public, and GitHub does not allow changing a public package back to private.
@@ -120,6 +120,9 @@ PHP's IMAP extension was removed in PHP 8.4. Mail fetching uses osTicket's lamin
 | `SMTP_USER`       | SMTP Authentication user                                                    |                         |
 | `SMTP_PASS`       | SMTP Authentication password                                                |                         |
 | `TRUSTED_PROXIES` | Comma separated IPs or CIDRs of reverse proxies whose `X-Forwarded-For` is trusted, e.g. the proxy's Docker network plus the Cloudflare ranges. Without it, `VIRTUAL_HOST` trusts every proxy (`*`) |                         |
+
+
+Nginx access logs independently trust the Docker/Traefik private ranges `10.0.0.0/8` and `172.16.0.0/12` on `X-Forwarded-For`, so `$remote_addr` is the real client even when `TRUSTED_PROXIES` is unset. Spoofed addresses further left in the header are ignored.
 
 ### Upgrading
 
