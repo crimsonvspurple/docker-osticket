@@ -36,5 +36,5 @@ jobs:
           cache-to: type=gha,mode=max
           tags: |
             ghcr.io/crimsonvspurple/docker-osticket:1.18.4
-            ghcr.io/crimsonvspurple/docker-osticket:4.1.1
+            ghcr.io/crimsonvspurple/docker-osticket:4.1.2
             ghcr.io/crimsonvspurple/docker-osticket:latest

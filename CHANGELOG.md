@@ -1,3 +1,9 @@
+## 4.1.2 2026-11-30 <github.com/crimsonvspurple>
+
+   ### Fixed
+      - Nginx now trusts Docker/Traefik private ranges (`10.0.0.0/8`, `172.16.0.0/12`) on `X-Forwarded-For` and logs the real client IP in `$remote_addr`. Spoofed addresses further left in the header are ignored.
+
+
 ## 4.1.1 2026-11-27 <github.com/crimsonvspurple>
 
    ### Changed
