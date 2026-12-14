@@ -1,3 +1,10 @@
+## 4.1.3 2026-12-14 <github.com/crimsonvspurple>
+
+   ### Changed
+      - osTicket is now v1.18.5 (was v1.18.4); image tag `1.18.5`
+      - PHP stays on 8.4.28 (newest 8.4 release)
+
+
 ## 4.1.2 2026-11-30 <github.com/crimsonvspurple>
 
    ### Fixed
