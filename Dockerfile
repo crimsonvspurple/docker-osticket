@@ -4,11 +4,11 @@ FROM php:${PHP_VERSION}-fpm-trixie
 
 LABEL maintainer="CvP (github.com/crimsonvspurple)" \
       org.opencontainers.image.title="osTicket" \
-      org.opencontainers.image.description="osTicket v1.18.4 on PHP 8.4" \
+      org.opencontainers.image.description="osTicket v1.18.5 on PHP 8.4" \
       org.opencontainers.image.source="https://github.com/crimsonvspurple/docker-osticket" \
       org.opencontainers.image.licenses="MIT"
 
-ARG OSTICKET_VERSION=v1.18.4
+ARG OSTICKET_VERSION=v1.18.5
 ARG OSTICKET_PLUGINS_SHA=67a1450f2f79cec0524385de6ad35207369f32e4
 ARG PLUGIN_ARCHIVER_SHA=a1e20bb230f0943769c0e548539d553881ecfb1e
 ARG PLUGIN_ATTACHMENT_PREVIEW_SHA=50bbb30c20251f25f43cc1854fcacd45ee6d0c0e
