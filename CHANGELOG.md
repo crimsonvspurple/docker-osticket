@@ -1,3 +1,9 @@
+## 4.1.4 2026-12-17 <github.com/crimsonvspurple>
+
+   ### Security
+      - Base image is now `php:8.4.29-fpm-trixie` (PHP 8.4.29, fixes CVE-2026-128988, shell escaping bypass that can lead to command injection)
+
+
 ## 4.1.3 2026-12-14 <github.com/crimsonvspurple>
 
    ### Changed
