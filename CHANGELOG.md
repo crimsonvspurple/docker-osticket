@@ -1,3 +1,10 @@
+## 4.2.0 2026-12-23 <github.com/crimsonvspurple>
+
+   ### Added
+      - `support-note` plugin: when the mail that opens a ticket has a signed `X-Support-Reference` header, it asks your own service about that customer and stores the answer as an internal note, which the customer cannot see. It does nothing until it is added and enabled in the Admin Panel
+      - The entrypoint copies the plugins of this repository into the webroot on every start, so existing installs get them, and later versions of them, without an osTicket update
+
+
 ## 4.1.4 2026-12-17 <github.com/crimsonvspurple>
 
    ### Security

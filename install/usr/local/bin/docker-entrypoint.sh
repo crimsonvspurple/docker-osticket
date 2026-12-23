@@ -99,6 +99,14 @@ elif [ "${installed_version}" != "${image_version}" ]; then
     done
     code_updated=1
 fi
+# Plugins from this repository belong to the image, so they follow it on every
+# start. Their settings are in the database.
+mkdir -p "${NGINX_WEBROOT}/include/plugins"
+for plugin in /assets/plugins/*/; do
+    name="$(basename "${plugin}")"
+    rm -rf "${NGINX_WEBROOT}/include/plugins/${name}"
+    cp -a "${plugin}" "${NGINX_WEBROOT}/include/plugins/${name}"
+done
 if [ -f "${NGINX_WEBROOT}/include/class.util.php" ]; then
     php /usr/local/bin/patch-php84.php "${NGINX_WEBROOT}"
 fi
