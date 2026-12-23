@@ -167,6 +167,16 @@ if [ "${code_updated:-0}" = 1 ]; then
     fi
 fi
 
+# The Support Note plugin can take its settings from the environment. A mistake
+# there must not keep the helpdesk down. The key is not in the output.
+if [ -n "${SUPPORT_NOTE_URL:-}${SUPPORT_NOTE_KEY:-}" ]; then
+    if note_out="$(su -s /bin/sh "${NGINX_USER}" -c "php /usr/local/bin/support-note-setup.php '${NGINX_WEBROOT}'" 2>&1)"; then
+        echo "** [osticket] Support Note plugin: ${note_out}"
+    else
+        echo "** [osticket] WARNING: Support Note plugin not set up: ${note_out}" >&2
+    fi
+fi
+
 cat > /etc/cron.d/osticket <<EOF
 */${CRON_INTERVAL} * * * * root TZ=${TIMEZONE} /usr/local/bin/php -q ${NGINX_WEBROOT}/api/cron.php >/proc/1/fd/1 2>/proc/1/fd/2
 EOF

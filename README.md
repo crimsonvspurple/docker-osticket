@@ -122,6 +122,8 @@ PHP's IMAP extension was removed in PHP 8.4. Mail fetching uses osTicket's lamin
 | `SMTP_USER`       | SMTP Authentication user                                                    |                         |
 | `SMTP_PASS`       | SMTP Authentication password                                                |                         |
 | `TRUSTED_PROXIES` | Comma separated IPs or CIDRs of reverse proxies whose `X-Forwarded-For` is trusted, e.g. the proxy's Docker network plus the Cloudflare ranges. Without it, `VIRTUAL_HOST` trusts every proxy (`*`) |                         |
+| `SUPPORT_NOTE_URL` | Service URL of the [Support Note plugin](#support-note-plugin). Set together with `SUPPORT_NOTE_KEY`, it adds and enables the plugin on every start |                         |
+| `SUPPORT_NOTE_KEY` | Key that the Support Note plugin sends to the service                      |                         |
 
 
 Nginx access logs independently trust the Docker/Traefik private ranges `10.0.0.0/8` and `172.16.0.0/12` on `X-Forwarded-For`, so `$remote_addr` is the real client even when `TRUSTED_PROXIES` is unset. Spoofed addresses further left in the header are ignored.
@@ -140,7 +142,7 @@ The webroot volume keeps the code it was installed with until the image ships a 
 
 Tickets without the header are left alone. When the service fails or takes longer than 30 seconds, the ticket is still created and the note says what went wrong.
 
-To set it up, open **Admin Panel > Manage > Plugins**, add **Support Note**, add an instance with the URL and the key, and enable both the instance and the plugin. The key is stored encrypted. The entrypoint copies this plugin from the image on every start, so a new image also updates it on an existing install.
+To set it up, set `SUPPORT_NOTE_URL` and `SUPPORT_NOTE_KEY` and restart the container. Every start saves these values and enables the plugin again, so change it there and not in the Admin Panel. Without the two variables, open **Admin Panel > Manage > Plugins**, add **Support Note**, add an instance with the URL and the key, and enable both the instance and the plugin. The key is stored encrypted either way. The entrypoint copies this plugin from the image on every start, so a new image also updates it on an existing install.
 
 ### Networking
 
