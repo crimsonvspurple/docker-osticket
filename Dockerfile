@@ -177,6 +177,7 @@ COPY install/nginx/osticket.conf /etc/nginx/sites-available/osticket.conf
 COPY install/assets /assets
 COPY install/usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 COPY install/usr/local/bin/patch-php84.php /usr/local/bin/patch-php84.php
+COPY install/usr/local/bin/support-note-setup.php /usr/local/bin/support-note-setup.php
 
 RUN ln -sf /etc/nginx/sites-available/osticket.conf /etc/nginx/sites-enabled/osticket.conf \
     && chmod 755 /usr/local/bin/docker-entrypoint.sh
