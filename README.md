@@ -102,6 +102,7 @@ PHP's IMAP extension was removed in PHP 8.4. Mail fetching uses osTicket's lamin
 | `INSTALL_SECRET`  | Required random installation secret. The container exits if this is empty    |                         |
 | `INSTALL_EMAIL`   | Installer Email (Use different email then ADMIN_EMAIL)                      | `helpdesk@example.com`  |
 | `INSTALL_NAME`    | Site Name                                                                   | `My Helpdesk`           |
+| `INSTALL_URL`     | Full http or https address of the helpdesk, used for links in mails. Only read when the database is empty; change it later in the Admin Panel (Settings > System) | `http://localhost`      |
 | `ADMIN_FIRSTNAME` | First name of Admin User                                                    |                         |
 | `ADMIN_LASTNAME`  | Last name of Admin User                                                     |                         |
 | `ADMIN_EMAIL`     | Admin Email address (Make sure it is different than INSTALL_EMAIL)          |                         |
