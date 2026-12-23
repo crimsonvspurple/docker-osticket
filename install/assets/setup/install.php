@@ -6,7 +6,7 @@ $_SERVER['HTTP_ACCEPT_LANGUAGE'] = getenv("LANGUAGE") ?: "en-us";
 $vars = array(
   'name'          => getenv("INSTALL_NAME")  ?: 'My Helpdesk',
   'email'         => getenv("INSTALL_EMAIL") ?: 'helpdesk@example.com',
-  'url'           => getenv("INSTALL_URL")   ?: 'http://localhost',
+  'helpdesk_url'  => getenv("INSTALL_URL")   ?: 'http://localhost',
   'fname'         => getenv("ADMIN_FIRSTNAME"),
   'lname'         => getenv("ADMIN_LASTNAME"),
   'admin_email'   => getenv("ADMIN_EMAIL"),
@@ -47,9 +47,6 @@ function convertStrToBool($varName, $default) {
    }
    return $default;
 }
-
-// Override Helpdesk URL. Only applied during database installation.
-define("URL",$vars['url']);
 
 //Require files (must be done before any output to avoid session start warnings)
 chdir("<WEBROOT>/setup_hidden");

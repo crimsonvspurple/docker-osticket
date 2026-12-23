@@ -34,6 +34,7 @@ services:
       - INSTALL_SECRET=somerandomlargecharacterstring
       - INSTALL_EMAIL=osticket@example.com
       - INSTALL_NAME=OSTicket Helpdesk
+      - INSTALL_URL=https://osticket.example.com
 
       - ADMIN_FIRSTNAME=Admin
       - ADMIN_LASTNAME=User
