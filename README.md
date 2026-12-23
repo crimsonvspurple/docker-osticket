@@ -32,6 +32,7 @@ This builds a Docker image for [osTicket](https://www.osticket.com), an open sou
   - [Persistent Storage](#persistent-storage)
   - [Environment Variables](#environment-variables)
     - [Base Images used](#base-images-used)
+  - [Support Note Plugin](#support-note-plugin)
   - [Networking](#networking)
 - [Maintenance](#maintenance)
   - [Shell Access](#shell-access)
@@ -60,7 +61,7 @@ Clone this repository and build the image with `docker build -t (imagename) .`
 The image is published as a private package on GitHub Container Registry:
 
 - `ghcr.io/crimsonvspurple/docker-osticket:1.18.5`
-- `ghcr.io/crimsonvspurple/docker-osticket:4.1.4`
+- `ghcr.io/crimsonvspurple/docker-osticket:4.2.0`
 - `ghcr.io/crimsonvspurple/docker-osticket:latest`
 
 A private package needs a GitHub token with `read:packages` to pull. Anonymous pulls work only after the package is made public, and GitHub does not allow changing a public package back to private.
@@ -127,6 +128,18 @@ Nginx access logs independently trust the Docker/Traefik private ranges `10.0.0.
 ### Upgrading
 
 The webroot volume keeps the code it was installed with until the image ships a different osTicket build. On start the entrypoint compares `include/.docker-osticket-version` in the volume with the image, and when they differ it saves the old code to `include/.code-backups/` (newest 3 kept), copies the new code in, keeps `include/ost-config.php` and installed plugins, and runs `php manage.php upgrade` for any schema changes. Back up the database before pulling a new image.
+
+### Support Note Plugin
+
+`support-note` adds an internal note to a new ticket with what your own service knows about the customer, for example their orders. Agents see internal notes; the customer does not, neither in the portal nor by mail.
+
+1. Your site mails the helpdesk with an `X-Support-Reference` header that says who the customer is. Sign it: anybody can mail the helpdesk with a header of their own. It may hold up to 1000 letters, digits and `. _ ~ + / = -`.
+2. When that mail opens a ticket, the plugin sends `GET` to the service URL with the headers `X-Support-Reference` (as it came) and `X-Support-Note-Key` (the saved key).
+3. The service checks both and answers `200` with `{"title": "...", "html": "..."}`, also accepted inside `data`. It escapes its own values. osTicket stores at most 65,535 bytes per note and cuts the rest without a warning.
+
+Tickets without the header are left alone. When the service fails or takes longer than 30 seconds, the ticket is still created and the note says what went wrong.
+
+To set it up, open **Admin Panel > Manage > Plugins**, add **Support Note**, add an instance with the URL and the key, and enable both the instance and the plugin. The key is stored encrypted. The entrypoint copies this plugin from the image on every start, so a new image also updates it on an existing install.
 
 ### Networking
 
